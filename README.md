@@ -4,6 +4,9 @@ Software and applied-AI engineering student at IIT Kharagpur. I build tested, me
 
 ## Projects
 
+- [FinDoc-Agent](https://github.com/lazycoder52/findoc-agent): Multi-document financial Hybrid-RAG (`BM25Okapi` + `pgvector` RRF) and bounded `LangGraph` agent with an AST-sandboxed financial calculator, citation/numeric groundedness verification, `FastMCP` server, and async SSE `FastAPI` service over 8 FY25 Nifty 50 filings (643 pages).
+  - **Stack**: Python, FastAPI, LangGraph, FastMCP, PostgreSQL 16 (pgvector), rank-bm25, Pydantic v2, Docker
+  - **Metric**: 38/45 (84.44%, 95% CI 71.2-92.3%) overall pass rate and 14/15 (93.3%) calculation accuracy on Azure OpenAI `gpt-4.1-mini`, with 100% citation/numeric groundedness, 8/8 refusal accuracy (0 false refusals), 42/42 AST sandbox blocks, and deterministic `$0.00` prompt-hash CI replay.
 - [BidStream](https://github.com/lazycoder52/bidstream): Real-time auction engine with pessimistic row locking (`SELECT ... FOR UPDATE`), atomic idempotency keys, BullMQ delayed jobs plus a SKIP LOCKED sweeper, and multi-instance WebSocket synchronization.
   - **Stack**: TypeScript, NestJS, Express, Socket.IO, PostgreSQL 16, Redis 7, BullMQ, Prisma, React 19, Docker
   - **Metric**: Sustained 515.2 req/s with 0 database invariant violations under a 500-VU bidding storm (measured on a shared 2-vCPU GitHub Actions runner).
@@ -23,7 +26,7 @@ Software and applied-AI engineering student at IIT Kharagpur. I build tested, me
 ## Skills and Tools
 
 - **Languages & Runtimes**: TypeScript, JavaScript (Node.js), Python, SQL
-- **Frameworks & Libraries**: NestJS, Express, FastAPI, Flask, React, Socket.IO, BullMQ
-- **Data & Persistence**: PostgreSQL, Redis, DuckDB, MongoDB, Prisma ORM, Pandas, NumPy
-- **Machine Learning & AI**: LightGBM, Scikit-learn, TreeSHAP, Optuna, sqlglot
+- **Frameworks & Libraries**: NestJS, Express, FastAPI, Flask, LangGraph, FastMCP, React, Socket.IO, BullMQ
+- **Data & Persistence**: PostgreSQL (pgvector), Redis, DuckDB, MongoDB, Prisma ORM, Pandas, NumPy
+- **Machine Learning & AI**: LightGBM, Scikit-learn, TreeSHAP, Optuna, Sentence-Transformers, sqlglot
 - **Testing & Infrastructure**: Docker, Vitest, Jest, Pytest, Playwright, k6, GitHub Actions CI, Zod, Pydantic v2
